@@ -82,6 +82,7 @@ def plot_temperature_distribution(temperature_array : np.ndarray) -> plt.figure:
 
     return temperature_figure
 
+
 def temperature_solver(position : float) -> float:
     """
     Solves for a single temperature value given a value between 0 and LENGTH.
