@@ -19,7 +19,6 @@ AUTHOR: KizunaKiseki
 # ! PYTHON TEMPLATES & LIBRARIES !
 import os
 import argparse as ap
-import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -30,21 +29,35 @@ import matplotlib.pyplot as plt
 # * FUNCTION *
 # ? ================================================================ ?
 
-def function_name():
+def read_transistor(file_path: str) -> list[list[float]]:
     """
-    Summary of what the function does
+    Reads transistor data from a specified text file.
     
     Args:
-    
+        file_path (str) ➜ The path to the text file containing transistor data.
     
     Returns:
-    
-    
-    Raises:
+        coordinates (list[list[float]]) ➜ A list of [time, transistors] coordinate pairs.
     """
+    # Initialize an empty list to store the coordinates
+    coordinates = []
+    
+    # Open the file and read its contents except the header line
+    with open(file_path, 'r') as file:
+        next(file)  
+        
+        # Iterate through each line in the file, skipping empty lines and comments
+        # Convert each line into a list of floats representing [time, transistors]
+        for line in file:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            coordinates.append([float(value) for value in line.split()])
+
+
+    return coordinates
     
     
-    pass
 
 def setup_figure() -> tuple[plt.figure, plt.axes]:
     """
@@ -68,6 +81,7 @@ def setup_figure() -> tuple[plt.figure, plt.axes]:
 
 
     return figure, axes
+
 
 def function_name():
     """
@@ -121,10 +135,12 @@ def main():
     parser.add_argument('transistor_file', type = str, help='The name of the txt file containing transistor data.')
     
     # Parse argument command
-    # ! python (file_path)ExperimentReview.py (file_path)transistor_data.txt !
+    # ! python (file_path)ExperimentReview.py (file_path)transistors.txt !
     args = parser.parse_args()
 
     try:
+        
+        transistor_data = read_transistor(args.transistor_file)
         
         # Output success message
         print(f"✅ Successfully read transistor data from {args.transistor_file}.")
@@ -134,9 +150,7 @@ def main():
     except Exception as e:
         print(f"❌ An error occurred: {e}")
         
-    
 
-        
         
 # * EXECUTE *
 # ? ================================================================ ?
