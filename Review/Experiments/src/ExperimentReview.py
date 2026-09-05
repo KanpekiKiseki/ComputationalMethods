@@ -22,11 +22,6 @@ import argparse as ap
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-# * VARIABLES *
-# ? ================================================================ ?
-
-
 # * FUNCTION *
 # ? ================================================================ ?
 
@@ -192,22 +187,18 @@ def compute_regression_values(time_values : list[float], doubling_time : float, 
 
 def main():
     """
-    Summary of what the main does
-    
-    Args:
-    
-    
-    Returns:
-    
+    Validate Moore's Law regression analysis by reading transistor data, performing regression, and plotting results.
     
     Raises:
+        FileNotFoundError ➜ If the specified file is not found.
+        Exception ➜ For any I/O errors or issues while reading the file.
     """
     # Parse commands
     parser = ap.ArgumentParser(description="Moore's Law Regression")
     parser.add_argument('transistor_file', type = str, help='The name of the txt file containing transistor data.')
     
     # Parse argument command
-    # ! python (file_path)ExperimentReview.py (file_path)transistors.txt !
+    # ! python "(file_path)ExperimentReview.py" "(file_path)transistors.txt" !
     args = parser.parse_args()
 
     try:
