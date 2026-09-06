@@ -62,11 +62,11 @@ def process_transistor_data(url : str) -> list[list[float]]:
         print(f"Failed to fetch data. Status code: {response.status_code}")
         
     # Store coordinates in a text file for future reference
-    processed_coordinates_directory = os.path.join(os.path.dirname(__file__), '..', 'data/processed')
-    os.makedirs(processed_coordinates_directory, exist_ok=True)
+    processed_data_directory = os.path.join(os.path.dirname(__file__), '..', 'data/processed')
+    os.makedirs(processed_data_directory, exist_ok=True)
     
     # Save the coordinates to a text file
-    processed_data_file_path = os.path.join(processed_coordinates_directory, "transistor_data.txt") 
+    processed_data_file_path = os.path.join(processed_data_directory, "transistor_data.txt") 
     
     # Save the coordinates to the text file
     with open(processed_data_file_path, 'w', encoding='utf-8') as file:

@@ -25,9 +25,10 @@ import matplotlib.pyplot as plt
 # * FUNCTION *
 # ? ================================================================ ?
 
-def read_transistor(file_path : str) -> list[list[float]]:
+def process_transistor_data(file_path : str) -> list[list[float]]:
     """
-    Reads transistor data from a specified text file.
+    Reads transistor data from a specified text file. 
+    Save the processed coordinates to a text file for future reference.
     
     Args:
         file_path (str) ➜ The path to the text file containing transistor data.
@@ -52,6 +53,19 @@ def read_transistor(file_path : str) -> list[list[float]]:
                 continue
             
             coordinates.append([float(value) for value in line.split()])
+
+    # Store coordinates in a text file for future reference
+    processed_data_directory = os.path.join(os.path.dirname(__file__), '..', 'data/processed')
+    os.makedirs(processed_data_directory, exist_ok=True)
+    
+    # Save the coordinates to a text file
+    processed_data_file_path = os.path.join(processed_data_directory, "transistor_data.txt") 
+    
+    # Save the coordinates to the text file
+    with open(processed_data_file_path, 'w', encoding='utf-8') as file:
+        
+        for coordinate in coordinates:
+            file.write(f"{coordinate[0]} {coordinate[1]}\n")
 
 
     return coordinates
@@ -208,7 +222,7 @@ def main():
 
     try:
         
-        transistor_data = read_transistor(args.transistor_file)
+        transistor_data = process_transistor_data(args.transistor_file)
         
         # Output success message
         print(f"✅ Successfully read transistor data from {args.transistor_file}.")
