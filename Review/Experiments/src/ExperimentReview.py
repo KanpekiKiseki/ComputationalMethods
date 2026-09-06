@@ -45,9 +45,12 @@ def read_transistor(file_path : str) -> list[list[float]]:
         # Iterate through each line in the file, skipping empty lines and comments
         # Convert each line into a list of floats representing [time, transistors]
         for line in file:
+
             line = line.strip()
+            
             if not line or line.startswith('#'):
                 continue
+            
             coordinates.append([float(value) for value in line.split()])
 
 
@@ -73,6 +76,7 @@ def setup_figure() -> tuple[plt.figure, plt.axes]:
     axes.set_aspect('auto')
     axes.set_adjustable("datalim")
     axes.set_frame_on(True)
+
 
     return figure, axes
 
@@ -177,6 +181,7 @@ def compute_regression_values(time_values : list[float], doubling_time : float, 
     # ? Compute Regression Transistor Values ?
     # ! EQUATION 2 FROM EXPERIMENT HANDOUT
     regression_transistor_values = initial_count * np.exp(((regression_time_values - initial_time) / doubling_time) * np.log(2))
+    
     
     return regression_time_values, regression_transistor_values
     
