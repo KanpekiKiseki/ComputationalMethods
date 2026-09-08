@@ -21,9 +21,6 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
-# ! PROJECT MODULES !
-
-
 # * VARIABLES *
 # ? ================================================================ ?
 LENGTH = 1.0                    # Meters [m]
