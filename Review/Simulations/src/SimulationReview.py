@@ -315,15 +315,7 @@ def sharp_smooth_transition_solver(radial_position : float) -> np.ndarray:
 
 def main():
     """
-    Summary of what the main does
-    
-    Args:
-    
-    
-    Returns:
-    
-    
-    Raises:
+    Main function to execute the simulation and generate figures for temperature distribution, vector field, and sharp-to-smooth transition.
     """
     # 2D heat transfer
     temperature_x = np.linspace(-LENGTH, LENGTH, 100)
