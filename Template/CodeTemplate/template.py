@@ -49,6 +49,8 @@ def function_name():
     
     
     Raises:
+    
+    
     """
     
     
@@ -66,10 +68,12 @@ class ClassName:
     Args:
     
     
-    Returns:
+    Attributes:
     
     
     Raises:
+    
+    
     """
     
     def __init__(self):
@@ -77,12 +81,11 @@ class ClassName:
         Initializes a new instance of the ClassName class.
         
         Args:
-            - self (ClassName): The instance of the class.
-        
-        Returns:
-            
-        
+
+
         Raises:
+        
+        
         """
         
         
@@ -93,12 +96,14 @@ class ClassName:
         Summary of what the method does
         
         Args:
-            - self (ClassName): The instance of the class.
+        
         
         Returns:
         
         
         Raises:
+        
+        
         """
         
         
@@ -120,6 +125,8 @@ def main():
     
     
     Raises:
+    
+    
     """
     
     

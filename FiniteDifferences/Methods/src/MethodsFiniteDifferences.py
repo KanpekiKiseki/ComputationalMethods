@@ -6,18 +6,9 @@ _____________________________________________________________________
 DESCRIPTION:
 Insert Description Here
 _____________________________________________________________________
-HOW-TO:
-1. Step 1...
-2. ...
-_____________________________________________________________________
-TO-DO:
-[FEATURE] - Describe Feature
-[BUG] - Describe Bug
-...
-_____________________________________________________________________
-UPDATES:
-- [2026.02.02] 0.0.1 ...
-- [2026.01.01] 0.0.0 RELEASE
+DISCLAIMER:
+- Portions of this code were developed with AI autocomplete tools.
+- These tools were used to improve coding efficiency and syntax accuracy.
 _____________________________________________________________________
 AUTHOR: [Author]
 """
@@ -26,14 +17,22 @@ AUTHOR: [Author]
 # ? ================================================================ ?
 
 # ! PYTHON TEMPLATES & LIBRARIES !
-
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.sparse as sp
 
 # ! PROJECT MODULES !
 
 
 # * VARIABLES *
 # ? ================================================================ ?
+LENGTH = 10             # M
+NUM_POINTS = 100       # Number of points for discretization
+CONDUCTIVITY = 50.0     # W/m-K
+SOURCE_TERM = 25.0    # W/m^3
 
+BOUNDARY_LEFT = 0.0
+BOUNDARY_RIGHT = 50.0
 
 # * FUNCTION *
 # ? ================================================================ ?
@@ -123,8 +122,36 @@ def main():
     """
     
     
+    x = np.linspace(0, LENGTH, NUM_POINTS)
+    K = sp.dok_array((NUM_POINTS, NUM_POINTS))
+    b = np.zeros(NUM_POINTS)
     
-    pass
+    # Linear System
+    for i in range(1, NUM_POINTS-1):
+        delta_e = x[i+1] - x[i]
+        delta_w = x[i] - x[i-1]
+        delta_p = (delta_e + delta_w)/2
+        K[i, i-1:i+2] = CONDUCTIVITY * np.array([1/(delta_w * delta_p), -1/(delta_w * delta_p) - 1/(delta_e * delta_p), 1/(delta_e * delta_p)])
+        b[i] = -SOURCE_TERM
+        
+    # Boundary Conditions
+    K[0, 0] = 1
+    b[0] = BOUNDARY_LEFT
+
+    K[-1, -1] = 1
+    b[-1] = BOUNDARY_RIGHT
+    
+    # Solve Linear System
+    K = K.tocsc()
+    T = sp.linalg.spsolve(K, b)
+    
+    # Plot Results
+    figure = plt.figure(layout='constrained', figsize=(8, 6))
+    axes = figure.add_subplot(1, 1, 1)
+    axes.set_xlabel("Position, $x$ [m]")
+    axes.set_ylabel("Temperature, $T$ [C]")
+    axes.plot(x, T, '-')
+    plt.show()
 
         
         

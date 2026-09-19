@@ -6,18 +6,9 @@ _____________________________________________________________________
 DESCRIPTION:
 Insert Description Here
 _____________________________________________________________________
-HOW-TO:
-1. Step 1...
-2. ...
-_____________________________________________________________________
-TO-DO:
-[FEATURE] - Describe Feature
-[BUG] - Describe Bug
-...
-_____________________________________________________________________
-UPDATES:
-- [2026.02.02] 0.0.1 ...
-- [2026.01.01] 0.0.0 RELEASE
+DISCLAIMER:
+- Portions of this code were developed with AI autocomplete tools.
+- These tools were used to improve coding efficiency and syntax accuracy.
 _____________________________________________________________________
 AUTHOR: [Author]
 """
