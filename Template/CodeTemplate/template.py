@@ -65,9 +65,6 @@ class ClassName:
     """
     Summary of what the class does
     
-    Args:
-    
-    
     Attributes:
     
     
