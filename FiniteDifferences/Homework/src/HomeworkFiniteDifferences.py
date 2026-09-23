@@ -323,7 +323,6 @@ def main():
     
     error_figure = plot_error_figure(error_results) 
     
-    
     # Create dictionary to store results
     figure_dictionary = os.path.join(os.path.dirname(__file__), '..', 'output')
     os.makedirs(figure_dictionary, exist_ok=True)
