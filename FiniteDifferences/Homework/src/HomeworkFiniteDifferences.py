@@ -183,12 +183,6 @@ class DerivativeApproximation:
     """
     Class for approximating derivatives using forward, backward, and central difference methods.
     
-    Args:
-        evaluation (float) ➜ The number of evaluation points.
-        step_sizes (list[float]) ➜ The step size used for derivative approximations.
-        function (Callable[[float], float]) ➜ The function for which the derivative is approximated.
-        derivative (Callable[[float], float]) ➜ The derivative of the function to be evaluated.
-    
     Attributes:
         evaluation (float) ➜ Point at which the function is evaluated.
         step_sizes (list[float]) ➜ Step sizes used for derivative approximations.
