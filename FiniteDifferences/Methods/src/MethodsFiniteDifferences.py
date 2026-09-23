@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 # * VARIABLES *
 # ? ================================================================ ?
 NODE_ARRANGEMENT = {
-    "Forward": [0.0, 1.0, 2.0, 3.0, 4.0],
+    "Forward":  [0.0, 1.0, 2.0, 3.0, 4.0],
     "Backward": [-4.0, -3.0, -2.0, -1.0, 0.0],
     "Centered": [-1.0, 0.0, 1.0]
 }
@@ -40,8 +40,8 @@ PLOT_STYLE = {
 }
 
 COLUMN_LABELS = [
-    ("first_derivative", r"$b_i \sum b_i f_i \approx \frac{d^1f}{dx^1}$"),
-    ("second_derivative", r"$b_i \sum b_i f_i \approx \frac{d^2f}{dx^2}$"),
+    ("first_derivative", r"$b_i \sum [b_i f_i] \approx \frac{d^1f}{dx^1}$"),
+    ("second_derivative", r"$b_i \sum [b_i f_i] \approx \frac{d^2f}{dx^2}$"),
 ]
 
 
