@@ -147,11 +147,11 @@ def plot_temperature_correction(temperature_correction_results : dict[int, dict[
     correction_axes.set_xlabel(r"Time, $t$ [s]")
     correction_axes.set_ylabel(r"Temperature Correction, T[C]")
         
-    for step, step_info in STEP_INFO.items():
-        if step in temperature_correction_results:
-            time = temperature_correction_results[step]["time"]
-            temperature_correction = temperature_correction_results[step]["temperature_correction"]
-            correction_axes.plot(time, temperature_correction, label=step_info["label"], marker=step_info["marker"], color=step_info["color"], linestyle="None")
+    for step_info in STEP_INFO.values():
+        step = step_info["step"]
+        time = temperature_correction_results[step]["time"]
+        temperature_correction = temperature_correction_results[step]["temperature_correction"]
+        correction_axes.plot(time, temperature_correction, label=step_info["label"], marker=step_info["marker"], color=step_info["color"], linestyle="None")
     
     correction_axes.legend()
     correction_figure.tight_layout()
@@ -195,9 +195,9 @@ class ApproximateDerivative:
         step = self.step_size 
         
         current_time = self.time[:-step]
-        current_junction_temperature = self.junction_temperature[:-step]
-        
         next_time = self.time[step:]
+        
+        current_junction_temperature = self.junction_temperature[:-step]      
         next_junction_temperature = self.junction_temperature[step:]
         
         # ! EQUATION 2 FROM EXPERIMENTS HANDOUT ! 
@@ -268,8 +268,9 @@ def main():
     temperature_correction_results = {}
     
     # Compute temperature corrections for each step in the experiment
-    for step, step_info in STEP_INFO.items():
-        approximate_derivative = ApproximateDerivative(cylinder_data, step_info["step"])
+    for step_info in STEP_INFO.values():
+        step = step_info["step"]
+        approximate_derivative = ApproximateDerivative(cylinder_data, step)
         junction_derivative = approximate_derivative.compute_junction_temperature()
         temperature_correction_results[step] = approximate_derivative.compute_temperature_correction(junction_derivative)
     
