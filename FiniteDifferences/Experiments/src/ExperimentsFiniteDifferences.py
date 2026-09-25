@@ -23,7 +23,6 @@ import argparse as ap
 import numpy as np
 import matplotlib.pyplot as plt
 
-
 # * VARIABLES *
 # ? ================================================================ ?
 MILLIMETERS_METERS = 10**3
@@ -33,7 +32,7 @@ SPECIFIC_HEAT = 3.471 * 10**6
 THERMO_DIAMETER = 1.14 / MILLIMETERS_METERS
 AIR_DIAMETER = 3.97 / MILLIMETERS_METERS
 
-STEP_SIZE = {
+STEP_INFO = {
     "STEP_1":{
         "step": 1,
         "label": "Step=1",
@@ -128,14 +127,16 @@ def setup_figure() -> tuple[plt.figure, plt.axes]:
     axes.set_adjustable("datalim")
     axes.set_frame_on(True)
 
+
     return figure, axes
 
 
-def plot_temperature_correction() -> plt.figure:
+def plot_temperature_correction(temperature_correction_results : dict[int, dict[str, np.ndarray]]) -> plt.figure:
     """
     Plot the temperature correction for different step sizes.
     
     Args:
+        temperature_correction_results (dict[int, dict[str, np.ndarray]]) ➜ A dictionary containing temperature correction results for different step sizes. The keys are step sizes, and the values are dictionaries with keys "time" and "temperature_correction" mapping to NumPy arrays.
     
     
     Returns:
@@ -146,8 +147,11 @@ def plot_temperature_correction() -> plt.figure:
     correction_axes.set_xlabel(r"Time, $t$ [s]")
     correction_axes.set_ylabel(r"Temperature Correction, T[C]")
         
-    for _, step_info in STEP_SIZE.items():
-        correction_axes.plot([], [], label=step_info["label"], marker=step_info["marker"], color=step_info["color"], linestyle="None")
+    for step, step_info in STEP_INFO.items():
+        if step in temperature_correction_results:
+            time = temperature_correction_results[step]["time"]
+            temperature_correction = temperature_correction_results[step]["temperature_correction"]
+            correction_axes.plot(time, temperature_correction, label=step_info["label"], marker=step_info["marker"], color=step_info["color"], linestyle="None")
     
     correction_axes.legend()
     correction_figure.tight_layout()
@@ -158,70 +162,78 @@ def plot_temperature_correction() -> plt.figure:
 
 # * CLASSES *
 # ? ================================================================ ?
-
 class ApproximateDerivative:
     """
-    Summary of what the class does
+    Class to approximate derivatives and compute temperature corrections for cylinder data.
     
     Attributes:
-    
-    
-    Returns:
-    
-    
-    Raises:
+        time (np.ndarray) ➜ Array of time values from the cylinder data.
+        junction_temperature (np.ndarray) ➜ Array of junction temperature values from the cylinder data.
+        step_size (float) ➜ The step size used for finite difference approximation.
     """
     
-    def __init__(self):
+    def __init__(self, cylinder_data : np.ndarray, step_size: float) -> None:
         """
         Initializes a new instance of the ApproximateDerivative class.
         
         Args:
-            
-        
-        Returns:
-            
-        
-        Raises:
+            cylinder_data (np.ndarray) ➜ Array containing the cylinder data with time and junction temperature columns.
+            step_size (float) ➜ The step size used for finite difference approximation.
         """
-        
-        
-        pass
+        self.time = cylinder_data[:, 0]
+        self.junction_temperature = cylinder_data[:, 1]
+        self.step_size = step_size
+
     
-    
-    def compute_junction_temperature(self):
+    def compute_junction_temperature(self) -> dict[str, np.ndarray]:
         """
-        Summary of what the method does
-        
-        Args:
+        Compute the derivative of the junction temperature with respect to time using finite differences.
 
-        
         Returns:
-        
-        
-        Raises:
+            junction_results (dict[str, np.ndarray]) ➜ A dictionary containing the time array and the corresponding junction temperature derivative.
         """
+        step = self.step_size 
         
+        current_time = self.time[:-step]
+        current_junction_temperature = self.junction_temperature[:-step]
         
+        next_time = self.time[step:]
+        next_junction_temperature = self.junction_temperature[step:]
         
-        pass
+        # ! EQUATION 2 FROM EXPERIMENTS HANDOUT ! 
+        junction_derivative = (next_junction_temperature - current_junction_temperature) / (next_time - current_time)
 
-    def compute_temperature_correction(self):
-        """
-        Summary of what the method does
+        junction_results = {
+            "time": current_time,
+            "junction_derivative": junction_derivative
+        }
         
+        
+        return junction_results
+
+
+    def compute_temperature_correction(self, junction_derivative: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+        """
+        Compute the temperature correction based on the junction temperature derivative.
+
         Args:
+            junction_derivative (dict[str, np.ndarray]) ➜ Time values and the corresponding junction-temperature derivative.
 
-        
         Returns:
-        
-        
-        Raises:
+            correction_results (dict[str, np.ndarray]) ➜ A dictionary containing the time array and the corresponding temperature correction.
         """
+        correction_factor = (SPECIFIC_HEAT / (2 * THERMAL_CONDUCTIVITY)) * (THERMO_DIAMETER / 2)**2 * np.log(AIR_DIAMETER / THERMO_DIAMETER)
+        
+        # ! EQUATION 1 FROM EXPERIMENTS HANDOUT ! 
+        temperature_correction = correction_factor * junction_derivative["junction_derivative"]
+        
+        correction_results = {
+            "time": junction_derivative["time"],
+            "temperature_correction": temperature_correction
+        }
         
         
-        
-        pass
+        return correction_results
 
 
 # * MAIN *
@@ -229,15 +241,7 @@ class ApproximateDerivative:
 
 def main():
     """
-    Summary of what the main does
-    
-    Args:
-    
-    
-    Returns:
-    
-    
-    Raises:
+    Script to process cylinder data, compute temperature corrections, and generate corresponding plots.
     """
     # Parse commands
     parser = ap.ArgumentParser(description="Process cylinder data")
@@ -257,10 +261,19 @@ def main():
         print(f"❌ The file {args.cylinder_file} was not found.")
     except Exception as e:
         print(f"❌ An error occurred: {e}")
+     
+    cylinder_data = np.asarray(cylinder_data)
     
+    # Initialize dictionary to store temperature correction results for each experimental step
+    temperature_correction_results = {}
     
+    # Compute temperature corrections for each step in the experiment
+    for step, step_info in STEP_INFO.items():
+        approximate_derivative = ApproximateDerivative(cylinder_data, step_info["step"])
+        junction_derivative = approximate_derivative.compute_junction_temperature()
+        temperature_correction_results[step] = approximate_derivative.compute_temperature_correction(junction_derivative)
     
-    temperature_correction_figure = plot_temperature_correction()
+    temperature_correction_figure = plot_temperature_correction(temperature_correction_results)
     
     # Create dictionary to store results
     figure_dictionary = os.path.join(os.path.dirname(__file__), '..', 'output')
