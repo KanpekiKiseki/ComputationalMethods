@@ -1,0 +1,27 @@
+{
+	"Describe two current or prior class assignments that would benefit from the coding practiced in the previous module.": [
+		"A prior class assignment that would benefit from the coding practices in the previous model would be fluid mechanics. Finite difference methods can be used to approximate velocity or pressure changes over time. Weighted residual methods can also be used to approximate solutions to fluid flow equation by minimizing the error.",
+		"Another prior class that would benefit from the coding practices in the previous model would be thermodynamics. Finite difference methods can be used to approximate temperaure or velocity changes over time. Weighted residual methods can also be used to approximate temperature or energy distrbutions for systems."
+	],
+	"Identify three opportunities presented by the class feature of Python.": [
+		"The first opportunity presented by the class feature is encapsulation. Encapsulation is one of the four pillars of object-oriented programming which allows for related data and functions to be grouped together within a class. For example, in the simulation assignment grid points, position, and heat removal are stored as attributes and can be used by the class methods.",
+		"The second opportunity presented by the class feature is inheritance. Inheratice is another pillar of object-oriented programming which allows for multiple numerical solution classes to share comoon properties and methods from a parent class. For example, in the simulation assignment a parent class could include the grid, boundary conditions and heat removal calculations, while a child class for finite difference and finite volume could inherit those features.",
+		"The third opportunity presented by the class feature is polymorphism. Polymorphism is the third pillar of object-oriented programming which allows for different method classes to use the same method name. For example, a finite difference class and finite volume class can use the same solve method  while doing differnet calculations."
+	],
+	"Explain the opportunities and risks to using graphical interfaces to computer software.": [
+		"The opportunities to using graphical interfaces for computer software are multiple users can interact with buttons, menus, and controls. Buttons, menus, text fields, and other elements let users control the program which is important in both mobile app development and graphical interfaces. Additionally, graphical interfaces can help improve how information is presented for the user.",
+		"The risks to using graphical interfaces for computer software are that it can hide the calculations and processes. Since the calculations and processes are hidden the user may take the information presented as true without checking the methods or inputs used by the graphical interface. Additonally, graphical interfaces can be designed poorly which can lead to incorrect data entry and inaccurate results."
+	],
+	"Compare the finite difference and finite volume methods with one another.": [
+		"The finite difference method uses grid points and approximates the derivative at each individual grid point. The finite volume method applies a control volume between grid points. Both methods in the simulations handout where solved using a mtrix system to compute the temperature distribution. Overall, the finite difference method uses the spacing between the nodes to approximate, while the finite volume uses the control volume and interface locations."
+	],
+	"Identify an engineering problem which requires the solution of a differential equation that is not heat transfer.": [
+		"An engineering problem which requires the solution of a differential equation that is not heat transfer is fluid flow through a pipe. By using the Navier Stokes equations, an engineer can describe the fluid velocity and presure changes for the fluid flow through the pipe. Additionally, if the analytical solution is too difficult to obtain, the finite volume method or finite difference method can be used to to solve for fluid velocity and pressure changes."
+	],
+	"Propose one strategy to reduce the noise produced when applying finite differences to experimental data.": [
+		"One strategy to reduce the noise produced when applying finite differences to experimental data is to increase the step size. For example, in the experiment activity increasing the step size from 1 to 8 produced a smoother temperature correction. However, if the step size is increased too much it can reduce the finite difference approximation to capture rapid changes in the data."
+	],
+	"Discuss the use of matrix notation when building a system for construction of finite difference methods. How else could those ideas be communicated?": [
+		"The use of matrix notation when building a system for construction of finite difference methods helps organize multiple equations with unkown coefficients into a system that can be solved. The use of matrix notation for construction of finite difference methods can be communicated by writting each equation by hand. However, the simulations activity introduced non uniform grids, which writing by hand can become difficult and where matrix notation is useful."
+	]
+}
