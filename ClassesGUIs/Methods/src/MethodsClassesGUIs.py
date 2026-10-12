@@ -409,7 +409,7 @@ def main():
     figure_dictionary = os.path.join(os.path.dirname(__file__), '..', 'output')
     os.makedirs(figure_dictionary, exist_ok=True)
     
-    # Save figure as PDF
+    # Save figure as PDFs
     figure_file_path_1D = os.path.join(figure_dictionary, "temperature_distribution_1D.pdf")
     temperature1D_figure.savefig(figure_file_path_1D)
     
