@@ -31,7 +31,7 @@ AUTHOR: [Author]
 # ! PROJECT MODULES !
 
 
-# * VARIABLES *
+# * CONSTANTS *
 # ? ================================================================ ?
 
 
