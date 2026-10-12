@@ -206,6 +206,12 @@ class TemperatureSolver1D:
         
         
     def __call__(self) -> np.ndarray:
+        """
+        Allows the instance to be called as a function to compute the temperature distribution.
+
+        Returns:
+            temperature (np.ndarray) ➜ The computed temperature distribution along the one-dimensional domain.
+        """
         return self.temperature_solver()
 
         
@@ -248,6 +254,17 @@ class TemperatureSolver2D:
       
         
     def __call__(self, position_x: float, position_y: float) -> float:
+        """
+        Solves for the temperature at the specified coordinates by calling the temperature_solver method.
+
+        Args:
+            position_x (float) ➜ The x-coordinate in the domain.
+            position_y (float) ➜ The y-coordinate in the domain.
+
+        Returns:
+            temperature (float) ➜ The computed temperature at the specified coordinates.
+        """
+        
         return self.temperature_solver(position_x, position_y)
         
         
@@ -305,6 +322,17 @@ class VectorSolver:
         
 
     def __call__(self, position_x: float, position_y: float) -> np.ndarray:
+        """
+        Solves for the velocity vector at the given positions using vectorized computation.
+
+        Args:
+            position_x (float or np.ndarray) ➜ The x-coordinate(s) in the domain.
+            position_y (float or np.ndarray) ➜ The y-coordinate(s) in the domain.
+
+        Returns:
+            velocity_vectors (np.ndarray) ➜ The velocity vectors at the given positions.
+        """
+        
         vectorized_solver = np.vectorize(self.vector_solver, signature='(),()->(component)')
         
         
