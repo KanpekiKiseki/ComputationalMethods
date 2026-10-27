@@ -6,30 +6,20 @@ _____________________________________________________________________
 DESCRIPTION:
 Insert Description Here
 _____________________________________________________________________
-HOW-TO:
-1. Step 1...
-2. ...
+DISCLAIMER:
+- Portions of this code were developed with AI autocomplete tools.
+- These tools were used to improve coding efficiency and syntax accuracy.
 _____________________________________________________________________
-TO-DO:
-[FEATURE] - Describe Feature
-[BUG] - Describe Bug
-...
-_____________________________________________________________________
-UPDATES:
-- [2026.02.02] 0.0.1 ...
-- [2026.01.01] 0.0.0 RELEASE
-_____________________________________________________________________
-AUTHOR: [Author]
+AUTHOR: KizunaKiseki
 """
 
 # * IMPORTS *
 # ? ================================================================ ?
 
 # ! PYTHON TEMPLATES & LIBRARIES !
-
-
-# ! PROJECT MODULES !
-
+import matplotlib.pyplot as plt
+import numpy as np
+import os
 
 # * CONSTANTS *
 # ? ================================================================ ?
