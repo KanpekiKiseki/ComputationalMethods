@@ -1,0 +1,26 @@
+{
+	"What experimental applications of linear regression have you seen before?": [
+		"One experimental application of linear regression that I have seen before was calibrating a thermistor. Using temperature and resistance measurements a relationship between the variables could be determined. Linear regression was used to linearized the thermistor equation to determine calibration coefficients and to predict temperature measurements."
+	],
+	"How does linear regression relate to the method of weighted residuals?": [
+		"Linear regression relates to the method of weighted residuals because both methods balance predicted values from actual values through determining an approximate solution. Linear regression uses least-squares to determine the best fit line using experimental data. Weighted residuals uses weight functions to determine coefficients for an approximate solution."
+	],
+	"Explain the relationships between the following numpy functions: polyfit, polyder, polyval.": [
+		"The relationship between the numpy functions polyfit, polyder, polyval are that used to evaluate, differentiate, and evaluate polynomial equations. Polyfit determines the coefficients that best fit the data set. Polyder uses the coefficients to calculate the derivative for a given polynomial. Finally, polyval evaluates the polynomial or derivative."
+	],
+	"Compare and contrast finite difference derivation using polynomial fitting versus expanded Taylor series term elimination.": [
+		"Polynomial fitting and Taylor series term elimination are methods used to derive finite difference approximations. Polynomial fitting constructs a polynomial and differntiates it to approximate the derivative, while Taylor series term elimination uses expansions and combine or elminates unwanted derivative terms. Although both produce the same finite difference equations, Taylor series expansion is mainly used to identify truncation error."
+	],
+	"Identify an engineering problem that would require multivariate regression fitting.": [
+		"An engineering problem that would require multibariate regression fitting would be energy consumption in an HVAC system. Variables such as outdoor temperature, indoor temperature, airflow rate, and occupancy could be used to determine energy consumption for a particular building. Multivariate regression fitting would create a mathematical model to predict an HVAC system performance based on different operating conditions."
+	],
+	"Explain the concept of error rejection in terms of modes/moments and how this relates to weighted residuals.": [
+		"The concept of error regression in terms of modes/moments and its relation to weighted residuals is through the elimiation of selected modes or moments. Weighted functions are used to make the weighted integral of the residual equation equal zero. By setting the residual equation to zero the error rejection is effectively eliminated."
+	],
+	"What aspects of this class work so well they should be kept the same without any changes?": [
+		"The aspects of this class that work well and should be kept the same without any changes are the spacing of assignments and the amount of sources given to students to be able to understand and practice each topic / module. Each module contains multiple videos and a module document that explains the concepts in different ways, as well as, allows students to reference material covered in class to get a better understanding of the material. After the changes to the spacing of assignments, the assignments became a lot more manageable. Additionally, the different types of assignments have been valuable, for example, the experiment assignment tends to use experimental data from TSL which has been useful to understand where a learning module can be used / implements."
+	],
+	"What changes would improve learning and the student experience in this class?": [
+		"Changes to this class that would improve the learning experience for students would be discussion of different python libraries. For example, exploring libraries like SciPy for numerical optimization and Annoy for accelerating seraches of large datasets, like neighboring nodes, would give students opportunities to use different libraries other than NumPy or Matplolib. Finally, I think the discussion of algorithms performance and Big O notation would allow student to learn about how different algorithms effect execution time."
+	]
+}
