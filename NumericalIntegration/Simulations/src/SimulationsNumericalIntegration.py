@@ -1,38 +1,44 @@
 # --- coding: utf-8 -*-
 """
-TITLE = [INSERT TITLE HERE]
-DATE  = 2026.01.01
+TITLE = Simulations Numerical Integration
+DATE  = 2026.11.20
 _____________________________________________________________________
 DESCRIPTION:
-Insert Description Here
+Galerkin Finite Element Method
+- Compute approximate temperature distributions in the nuclear fuel rods 
+  subjected to differential convection using the Galerkin finite element method. 
 _____________________________________________________________________
-HOW-TO:
-1. Step 1...
-2. ...
+DISCLAIMER:
+- Portions of this code were developed with AI autocomplete tools.
+- These tools were used to improve coding efficiency and syntax accuracy.
 _____________________________________________________________________
-TO-DO:
-[FEATURE] - Describe Feature
-[BUG] - Describe Bug
-...
-_____________________________________________________________________
-UPDATES:
-- [2026.02.02] 0.0.1 ...
-- [2026.01.01] 0.0.0 RELEASE
-_____________________________________________________________________
-AUTHOR: [Author]
+AUTHOR: KizunaKiseki
 """
 
 # * IMPORTS *
 # ? ================================================================ ?
 
 # ! PYTHON TEMPLATES & LIBRARIES !
-
+import numpy as np
 
 # ! PROJECT MODULES !
 
 
 # * VARIABLES *
 # ? ================================================================ ?
+ROD_LENGTH = 3.0                # m
+ROD_DIAMETER = 10.0             # mm
+THERMAL_CONDUCTIVITY = 4.0      # W/mK
+CONVECTION_SCALE = 300.0        # W/m2K
+HEAT_GENERATION = 100           # MW/m^3
+COOLANT_TEMPERATURE = 400.0     # K
+
+# Positions & Weights Quadrature Rule
+QUADRATURE_RULE = (
+    (-np.sqrt(3.0 / 5.0), 5.0 / 9.0),
+    (0.0, 8.0 / 9.0),
+    (np.sqrt(3.0 / 5.0), 5.0 / 9.0),
+)
 
 
 # * FUNCTION *

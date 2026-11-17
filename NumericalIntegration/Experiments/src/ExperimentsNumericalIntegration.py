@@ -1,25 +1,18 @@
 # --- coding: utf-8 -*-
 """
-TITLE = [INSERT TITLE HERE]
-DATE  = 2026.01.01
+TITLE = Experiments Numerical Integration
+DATE  = 2026.11.18
 _____________________________________________________________________
 DESCRIPTION:
-Insert Description Here
+Discretely Sampled Data Integration
+- Read the stress strain curve data in the provided file and compute the 
+  material resilience using numerical integration scheme on the measurement samples.
 _____________________________________________________________________
-HOW-TO:
-1. Step 1...
-2. ...
+DISCLAIMER:
+- Portions of this code were developed with AI autocomplete tools.
+- These tools were used to improve coding efficiency and syntax accuracy.
 _____________________________________________________________________
-TO-DO:
-[FEATURE] - Describe Feature
-[BUG] - Describe Bug
-...
-_____________________________________________________________________
-UPDATES:
-- [2026.02.02] 0.0.1 ...
-- [2026.01.01] 0.0.0 RELEASE
-_____________________________________________________________________
-AUTHOR: [Author]
+AUTHOR: KizunaKiseki
 """
 
 # * IMPORTS *
